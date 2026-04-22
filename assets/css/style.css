@@ -1,0 +1,73 @@
+:root{
+--rojo: #d90429;
+--negro: #000000;
+--blanco: #ffffff;
+}
+
+.navbar{
+background-color: var(--negro) !important;
+}
+
+.navbar-brand{
+color: var(--rojo) !important;
+font-weight: bold;
+}
+
+.nav-link{
+color: var(--blanco) !important;
+}
+
+.nav-link:hover{
+color: var(--rojo) !important;
+}
+
+.hero{
+height: 90vh;
+
+background-image: url("../../imagenes/bugatti.jpg");
+
+background-size: cover;
+background-position: center;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+color: var(--blanco);
+text-align:center;
+}
+
+.hero-overlay{
+background: rgba(0,0,0,0.6);
+padding:40px;
+border-radius:10px;
+}
+
+.btn-dealer{
+background-color: var(--rojo);
+color: var(--blanco);
+border:none;
+}
+
+.btn-dealer:hover{
+background-color:#a6031f;
+}
+
+.card{
+border:none;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.03);
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+footer{
+background-color: var(--negro);
+color: var(--blanco);
+}
+
+h1{
+color: var(--rojo);
+}

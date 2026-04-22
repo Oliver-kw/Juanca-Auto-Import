@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Juanca Auto Import</title>
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=2">
+
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="#">Juanca Auto Import</a>
+
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link active" href="#">Inicio</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="catalogo.html">Catálogo</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Sobre Nosotros</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="#">Contacto</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="login.html">Iniciar Sesión</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="registro.html">Registrarse</a>
+</li>
+</ul>
+
+</div>
+
+</div>
+</nav>
+
+
+
+<section class="hero">
+
+<div class="hero-overlay">
+
+<h1 class="display-4">Bienvenido a Juanca Auto Import</h1>
+
+<p>Los mejores vehículos al mejor precio</p>
+
+<a href="catalogo.html" class="btn btn-primary btn-lg">Ver Catálogo</a>
+
+</div>
+
+</section>
+
+
+
+<section class="container mt-5">
+
+<h2 class="text-center mb-4">Preview</h2>
+
+<div class="row" id="preview-lista"></div>
+</section>
+
+
+<footer class="bg-dark text-white text-center p-4 mt-5">
+
+<p>Elite Motors © 2026</p>
+
+<p>Dirección | Teléfono | Redes Sociales</p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+fetch('vehiculos_api.php')
+	.then((respuesta) => respuesta.json())
+	.then((vehiculos) => {
+		const contenedor = document.getElementById('preview-lista');
+		const destacados = vehiculos.filter((vehiculo) => vehiculo.mostrar_en_inicio).slice(0, 3);
+
+		if (!destacados.length) {
+			contenedor.innerHTML = '<div class="col-12"><div class="alert alert-dark text-center">No hay vehículos destacados ahora mismo.</div></div>';
+			return;
+		}
+
+		contenedor.innerHTML = destacados.map((vehiculo) => `
+			<div class="col-md-4 mb-4">
+				<div class="card h-100">
+					<img src="${vehiculo.imagen}" class="card-img-top" alt="${vehiculo.nombre}">
+					<div class="card-body">
+						<h5 class="card-title"></h5>
+						<p class="card-text"></p>
+						<a class="btn btn-dark">Ver detalles</a>
+					</div>
+				</div>
+			</div>
+		`).join('');
+
+		Array.from(contenedor.children).forEach((tarjeta, indice) => {
+			const vehiculo = destacados[indice];
+			tarjeta.querySelector('.card-title').textContent = vehiculo.nombre;
+			tarjeta.querySelector('.card-text').textContent = `$${vehiculo.precio}`;
+			tarjeta.querySelector('.btn').setAttribute('href', `compra.php?id=${encodeURIComponent(vehiculo.id)}`);
+		});
+	})
+	.catch(() => {
+		document.getElementById('preview-lista').innerHTML = '<div class="col-12"><div class="alert alert-danger text-center">No se pudo cargar el preview.</div></div>';
+	});
+</script>
+
+</body>
+</html>

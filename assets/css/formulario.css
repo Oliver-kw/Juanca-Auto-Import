@@ -1,0 +1,101 @@
+body{
+background-color: #111;
+font-family: Arial, Helvetica, sans-serif;
+color: white;
+display: flex;
+justify-content: flex-start;
+align-items: flex-start;
+min-height: 100vh;
+margin: 0;
+padding: 48px 24px;
+}
+
+
+form{
+background-color: #1c1c1c;
+padding: 30px;
+border-radius: 10px;
+width: 350px;
+box-shadow: 0 0 15px rgba(0,0,0,0.6);
+margin-left: 0;
+}
+
+
+h2{
+text-align: center;
+margin-bottom: 20px;
+color: #d90429;
+}
+
+
+label{
+display: block;
+margin-top: 10px;
+font-weight: bold;
+}
+
+
+input{
+width: 100%;
+padding: 10px;
+margin-top: 5px;
+border-radius: 5px;
+border: none;
+outline: none;
+}
+
+
+input:focus{
+border: 2px solid #d90429;
+}
+
+
+button{
+width: 100%;
+margin-top: 15px;
+padding: 10px;
+background-color: #d90429;
+color: white;
+border: none;
+border-radius: 5px;
+font-size: 16px;
+cursor: pointer;
+}
+
+
+button:hover{
+background-color: #a6031f;
+}
+
+
+.Error{
+color: red;
+text-align: center;
+margin-top: 10px;
+}
+
+
+.Correcto{
+color: #00ff88;
+text-align: center;
+margin-top: 10px;
+}
+
+
+#mensaje{
+width: 350px;
+margin: 14px 0 0;
+text-align: left;
+}
+
+
+@media (max-width: 480px){
+body{
+padding: 24px 16px;
+}
+
+form,
+#mensaje{
+width: 100%;
+}
+}

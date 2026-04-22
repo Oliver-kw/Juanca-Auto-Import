@@ -1,0 +1,80 @@
+[
+  {
+    "id": "preview-wrangler",
+    "nombre": "Jeep Wrangler UNLIMITED",
+    "precio": "42,000",
+    "imagen": "imagenes/Jeep.jpeg",
+    "anio": "2024",
+    "traccion": "4x4",
+    "estado": "Disponible",
+    "descripcion": "SUV robusta, ideal para aventura, ciudad y recorridos de alto desempeno.",
+    "destacado": true,
+    "mostrar_en_inicio": true,
+    "mostrar_en_catalogo": false
+  },
+  {
+    "id": "preview-cherokee",
+    "nombre": "Jeep Grand Cherooke",
+    "precio": "18,500",
+    "imagen": "imagenes/Jeep Cherooke.jpeg",
+    "anio": "2021",
+    "traccion": "4x2",
+    "estado": "Disponible",
+    "descripcion": "Comodidad, espacio interior y equipamiento premium para uso familiar.",
+    "destacado": true,
+    "mostrar_en_inicio": true,
+    "mostrar_en_catalogo": false
+  },
+  {
+    "id": "preview-lexus",
+    "nombre": "Lexus TX350 ADW",
+    "precio": "57,000",
+    "imagen": "imagenes/Lexxus.jpeg",
+    "anio": "2025",
+    "traccion": "AWD",
+    "estado": "Disponible",
+    "descripcion": "SUV de lujo con alto nivel de tecnologia, confort y seguridad.",
+    "destacado": true,
+    "mostrar_en_inicio": true,
+    "mostrar_en_catalogo": false
+  },
+  {
+    "id": "1",
+    "nombre": "Chevrolet Colorado RST",
+    "precio": "29,000",
+    "imagen": "imagenes/Chevrolet Colorado RST.jpeg",
+    "anio": "2023",
+    "traccion": "4x4",
+    "estado": "Disponible",
+    "descripcion": "Pickup con excelente capacidad de carga, potencia y presencia deportiva.",
+    "destacado": false,
+    "mostrar_en_inicio": false,
+    "mostrar_en_catalogo": true
+  },
+  {
+    "id": "2",
+    "nombre": "BMW X6",
+    "precio": "25,000",
+    "imagen": "imagenes/BMW .jpeg",
+    "anio": "2022",
+    "traccion": "AWD",
+    "estado": "Disponible",
+    "descripcion": "Diseno coupe premium, manejo dinamico y acabados de alta gama.",
+    "destacado": false,
+    "mostrar_en_inicio": false,
+    "mostrar_en_catalogo": true
+  },
+  {
+    "id": "3",
+    "nombre": "Jeep Rubicon",
+    "precio": "37,000",
+    "imagen": "imagenes/Jeep Rubicon.jpeg",
+    "anio": "2024",
+    "traccion": "4x4",
+    "estado": "Disponible",
+    "descripcion": "Preparada para terreno extremo con equipamiento off-road completo.",
+    "destacado": false,
+    "mostrar_en_inicio": false,
+    "mostrar_en_catalogo": true
+  }
+]

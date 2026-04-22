@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar Sesión - Juanca Auto Import</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --rojo: #d90429;
+    --rojo-oscuro: #a6031f;
+    --negro: #000000;
+    --negro-suave: #0d0d0d;
+    --gris-oscuro: #111111;
+    --gris-medio: #1c1c1c;
+    --blanco: #ffffff;
+    --blanco-suave: #f0f0f0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--negro-suave);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* NAVBAR */
+  .navbar {
+    background-color: var(--negro) !important;
+    border-bottom: 2px solid var(--rojo);
+  }
+  .navbar-brand {
+    color: var(--rojo) !important;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+  }
+  .nav-link { color: var(--blanco) !important; font-family: 'Barlow Condensed', sans-serif; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem; }
+  .nav-link:hover { color: var(--rojo) !important; }
+
+  /* LAYOUT PRINCIPAL */
+  .login-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Fondo decorativo */
+  .login-wrapper::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(217,4,41,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .login-wrapper::after {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(217,4,41,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* CARD LOGIN */
+  .login-card {
+    background: var(--gris-medio);
+    border: 1px solid #2a2a2a;
+    border-top: 3px solid var(--rojo);
+    border-radius: 12px;
+    padding: 50px 45px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 40px rgba(217,4,41,0.05);
+    position: relative;
+    z-index: 1;
+    animation: slideUp 0.5s ease;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .login-card .brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .brand-icon svg {
+    width: 48px; height: 48px;
+    fill: var(--rojo);
+    filter: drop-shadow(0 0 10px rgba(217,4,41,0.4));
+  }
+
+  .login-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--blanco);
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .login-subtitle {
+    text-align: center;
+    color: #777;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-bottom: 36px;
+    text-transform: uppercase;
+  }
+
+  /* INPUTS */
+  .form-group { margin-bottom: 20px; }
+
+  label {
+    display: block;
+    color: #aaa;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  input[type="email"],
+  input[type="password"] {
+    width: 100%;
+    background: #0d0d0d;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: var(--blanco);
+    padding: 13px 16px;
+    font-size: 0.95rem;
+    font-family: 'Barlow', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input[type="email"]:focus,
+  input[type="password"]:focus {
+    border-color: var(--rojo);
+    box-shadow: 0 0 0 3px rgba(217,4,41,0.15);
+  }
+  input::placeholder { color: #444; }
+
+  /* BOTÓN */
+  .btn-login {
+    width: 100%;
+    padding: 14px;
+    background: var(--rojo);
+    color: var(--blanco);
+    border: none;
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  }
+  .btn-login:hover {
+    background: var(--rojo-oscuro);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(217,4,41,0.35);
+  }
+  .btn-login:active { transform: translateY(0); }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+  }
+  .divider span { flex: 1; height: 1px; background: #2a2a2a; }
+  .divider p { color: #555; font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+
+  /* REGISTRO LINK */
+  .registro-box {
+    background: #0d0d0d;
+    border: 1px solid #2a2a2a;
+    border-radius: 8px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .registro-box p {
+    color: #777;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+  }
+  .btn-registro {
+    display: inline-block;
+    padding: 10px 28px;
+    background: transparent;
+    border: 2px solid var(--rojo);
+    color: var(--rojo);
+    border-radius: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-registro:hover {
+    background: var(--rojo);
+    color: var(--blanco);
+  }
+
+  /* MENSAJE ERROR */
+  .msg-error {
+    background: rgba(217,4,41,0.1);
+    border: 1px solid rgba(217,4,41,0.3);
+    border-radius: 6px;
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    padding: 10px 14px;
+    margin-top: 14px;
+    text-align: center;
+    display: none;
+  }
+
+  footer {
+    background-color: var(--negro);
+    color: #555;
+    text-align: center;
+    padding: 16px;
+    font-size: 0.8rem;
+    border-top: 1px solid #1a1a1a;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">Juanca Auto Import</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalogo.html">Catálogo</a></li>
+        <li class="nav-item"><a class="nav-link" href="renta.html">Renta</a></li>
+        <li class="nav-item"><a class="nav-link active" href="login.html">Iniciar Sesión</a></li>
+        <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- LOGIN -->
+<div class="login-wrapper">
+  <div class="login-card">
+
+    <div class="brand-icon">
+      <!-- Ícono de llave/auto -->
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <path d="M32 4C16.536 4 4 16.536 4 32s12.536 28 28 28 28-12.536 28-28S47.464 4 32 4zm0 4c13.255 0 24 10.745 24 24S45.255 56 32 56 8 45.255 8 32 18.745 8 32 8zm0 6a18 18 0 100 36 18 18 0 000-36zm0 4a14 14 0 110 28 14 14 0 010-28zm0 6a2 2 0 00-2 2v4a2 2 0 004 0v-4a2 2 0 00-2-2z"/>
+      </svg>
+    </div>
+
+    <h1 class="login-title">Iniciar Sesión</h1>
+    <p class="login-subtitle">Accede a tu cuenta</p>
+
+    <div id="login-alert" class="alert alert-warning d-none" role="alert"></div>
+
+    <form action="login.php" method="POST">
+      <input type="hidden" name="redirect" id="redirect" value="index.html">
+
+      <div class="form-group">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" placeholder="tucorreo@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+
+      <button type="submit" class="btn-login">Entrar</button>
+
+    </form>
+
+    <div class="divider">
+      <span></span>
+      <p>¿No tienes cuenta?</p>
+      <span></span>
+    </div>
+
+    <div class="registro-box">
+      <p>Regístrate gratis y accede a todos nuestros vehículos disponibles.</p>
+      <a href="registro.html" class="btn-registro">Crear cuenta</a>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>Juanca Auto Import © 2026 — Todos los derechos reservados</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const redirectInput = document.getElementById('redirect');
+  const mensaje = params.get('mensaje');
+  const redirect = params.get('redirect');
+  const correo = params.get('correo');
+  const alertBox = document.getElementById('login-alert');
+  const correoInput = document.getElementById('correo');
+
+  if (redirect) {
+    redirectInput.value = redirect;
+  }
+
+  if (correo) {
+    correoInput.value = correo;
+  }
+
+  if (mensaje) {
+    alertBox.textContent = mensaje;
+    alertBox.classList.remove('d-none');
+  }
+</script>
+</body>
+</html>
